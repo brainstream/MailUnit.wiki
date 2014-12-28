@@ -45,7 +45,7 @@ The get query returns messages in following format:
     <message body>
 where
 * `ITEM`: 1-based index of message in the result set
-* `SIZE`: size of the `<message body>`;
+* `SIZE`: size of the `<message body>`
 * `ID`: id of the message
 * `SUBJECT`, `FROM`, `TO`, `CC`, `BCC`: optional fields taken from the SMTP and message headers.
 * `<message body>`: content of the message
