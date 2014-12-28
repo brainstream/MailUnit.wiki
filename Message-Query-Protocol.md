@@ -5,6 +5,8 @@ After you have connected to the MQP server you can send three kinds of request:
 * `drop <conditions>;`
 * `quite;`
 
+**Important**: connection will not be closed until you send the `quite` message!
+
 Every request must be terminated with `;`.<br>
 The `<conditions>` is an optional sequence of the several conditions which can be joined using `or` or `and` operators. Also conditions can be grouped using parentheses. Conditions are useful to filter a working message set by following fields:
 * `to`
@@ -47,6 +49,8 @@ where
 * `ID`: id of the message
 * `SUBJECT`, `FROM`, `TO`, `CC`, `BCC`: optional fields taken from the SMTP and message headers.
 * `<message body>`: content of the message
+
+All lines in the response separated by the `\r\n` sequence.
 
 ### The drop query
 The drop query deletes messages from database and returns a message in the following format:
