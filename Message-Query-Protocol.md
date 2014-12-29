@@ -29,7 +29,7 @@ The get query returns messages in following format:
     ITEM: 1/2
     SIZE: 2057
     ID: 1037
-    SUBJECT: Re: Test
+    SUBJECT: <subject>
     FROM: address@examle.com
     TO: address@examle.com
     CC: address@examle.com
@@ -39,7 +39,7 @@ The get query returns messages in following format:
     ITEM: 2/2
     SIZE: 2057
     ID: 1038
-    SUBJECT: Re: Test
+    SUBJECT: <subject>
     FROM: address@examle.com
     
     <message body>
