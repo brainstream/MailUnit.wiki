@@ -53,6 +53,11 @@ where
 
 All lines in the response separated by the `\r\n` sequence.
 
+When the result set is empty following response will be sent:
+
+    ITEM: 0/0
+    SIZE: 0
+
 ### The drop query
 The drop query deletes messages from database and returns a message in the following format:
 
