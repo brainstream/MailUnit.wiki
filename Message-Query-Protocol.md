@@ -59,7 +59,7 @@ When the result set is empty following response will be sent:
     SIZE: 0
 
 ### The drop query
-The drop query deletes messages from database and returns a message in the following format:
+The drop query deletes messages from database and returns a response in the following format:
 
     REMOVED: 42
 
