@@ -15,7 +15,7 @@ The `<conditions>` is an optional sequence of the several conditions which can b
 * `bcc`
 * `subject`
 
-Inside condition you can use either the `=` or the `<>` (currently not working) operator. For string values only single quotes are allowed.
+Inside condition you can use either the `=` or the `<>` operator. For string values only single quotes are allowed.
 
 Examples:<br>
 `get;`<br>
