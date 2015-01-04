@@ -9,20 +9,25 @@ After you have connected to the MQP server you can send three kinds of request:
 
 Every request must be terminated with `;`.<br>
 The `<conditions>` is an optional sequence of the several conditions which can be joined using `or` or `and` operators. Also conditions can be grouped using parentheses. Conditions are useful to filter a working message set by following fields:
-* `from`
-* `to`
-* `cc`
-* `bcc`
-* `subject`
 
-Inside condition you can use either the `=` or the `<>` operator. For string values only single quotes are allowed.
+|  Field name   | Allowed operators            |  Example                                      |
+|---------------|------------------------------|-----------------------------------------------|
+| `from`        | `=`  `<>`                    | `get from = 'jake@example.com';`              |
+| `to`          | `=`  `<>`                    | `get to <> 'jake@example.com';`<br>           |
+| `cc`          | `=`  `<>`                    | `get cc = 'jake@example.com';`<br>            |
+| `bcc`         | `=`  `<>`                    | `get bcc <> 'jake@example.com';`<br>          |
+| `subject`     | `=`  `<>`                    | `get subject = 'The subject text';`           |
+| `time`        | `=`  `<>` `>` `<` `>=` `<=`  | `get time > 1420403844;`                      |
 
-Examples:<br>
+For string values only single quotes are allowed. The `time` condition accepts a value in UNIX time format.
+
+More examples:<br>
 `get;`<br>
 `get to = 'jake@example.com';`<br>
 `get to <> 'jake@example.com';`<br>
 `get bcc = 'jake@example.com' and to <> 'jake@example.com';`<br>
-`drop bcc = ('jake@example.com' and to <> 'jake@example.com') or subject = 'Hello, World';`<br>
+`drop to <> 'jake@example.com' and time <= 1420403844;`<br>
+`drop (bcc = 'jake@example.com' and to <> 'jake@example.com') or subject = 'Hello, World';`<br>
 
 ### The get query
 The get query returns messages in following format:
