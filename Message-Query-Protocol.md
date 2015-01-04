@@ -70,5 +70,5 @@ The drop query deletes messages from database and returns a response in the foll
 
 `42` is a count of removed messages.
 
-### The quite message
+### The quite query
 The quite message closes connection. This command has reduced form: `q;`.
