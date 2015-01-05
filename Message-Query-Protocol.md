@@ -87,7 +87,7 @@ The drop query deletes messages from database and returns a response in the foll
 The quite message closes connection. This command has reduced form: `q;`.
 
 ###Error codes
-Any request to the MQP server can returns an error message in following format:
+Any request to the MQP server can return an error message in following format:
 
     ERROR: <code>
 
