@@ -47,17 +47,17 @@ The get query returns messages in following format:
     SIZE: 2057
     ID: 1037
     SUBJECT: <subject>
-    FROM: address@examle.com
-    TO: address@examle.com
-    CC: address@examle.com
-    BCC: address@examle.com
+    FROM: jake@example.com
+    TO: jake@example.com
+    CC: jake@example.com
+    BCC: jake@example.com
     
     <message body>
     ITEM: 2/2
     SIZE: 2057
     ID: 1038
     SUBJECT: <subject>
-    FROM: address@examle.com
+    FROM: jake@example.com
     
     <message body>
 where
