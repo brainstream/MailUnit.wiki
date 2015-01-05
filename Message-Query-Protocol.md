@@ -1,3 +1,13 @@
+[Introducing](#introducing)<br>
+[The get query](#the-get-query)<br>
+[The drop query](#the-drop-query)<br>
+[The quite query](#the-quite-query)<br>
+[Error codes](#error-codes)<br>
+
+***
+
+###Introducing
+
 Message Query Protocol (or MQP) allows to query received by SMTP server messages using simple query language.
 
 After you have connected to the MQP server you can send three kinds of request:
@@ -29,7 +39,8 @@ More examples:<br>
 `drop to <> 'jake@example.com' and time <= 1420403844;`<br>
 `drop (bcc = 'jake@example.com' and to <> 'jake@example.com') or subject = 'Hello, World';`<br>
 
-### The get query
+###The get query
+
 The get query returns messages in following format:
 
     ITEM: 1/2
@@ -63,12 +74,29 @@ When the result set is empty following response will be sent:
     ITEM: 0/0
     SIZE: 0
 
-### The drop query
+###The drop query
+
 The drop query deletes messages from database and returns a response in the following format:
 
     REMOVED: 42
 
 `42` is a count of removed messages.
 
-### The quite query
+###The quite query
+
 The quite message closes connection. This command has reduced form: `q;`.
+
+###Error codes
+Any request to the MQP server can returns an error message in following format:
+
+    ERROR: <code>
+
+Following table describes all error codes:
+
+| Error code | Description          |
+|------------|----------------------|
+| 100        | Unknown error        |
+| 101        | Query parsing error  |
+| 102        | Server storage error |
+| 103        | Timeout              |
+
