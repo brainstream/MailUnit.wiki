@@ -1,7 +1,7 @@
 [Introducing](#introducing)<br>
 [The get query](#the-get-query)<br>
 [The drop query](#the-drop-query)<br>
-[The quite query](#the-quite-query)<br>
+[The quit query](#the-quit-query)<br>
 [Error codes](#error-codes)<br>
 
 ***
@@ -13,9 +13,9 @@ Message Query Protocol (or MQP) allows to query received by SMTP server messages
 After you have connected to the MQP server you can send three kinds of request:
 * `get <conditions>;`
 * `drop <conditions>;`
-* `quite;`
+* `quit;`
 
-**Important**: connection will not be closed until you send the `quite` message!
+**Important**: connection will not be closed until you send the `quit` message!
 
 Every request must be terminated with `;`.<br>
 The `<conditions>` is an optional sequence of the several conditions which can be joined using `or` or `and` operators. Also conditions can be grouped using parentheses. Conditions are useful to filter a working message set by following fields:
@@ -82,9 +82,9 @@ The drop query deletes messages from database and returns a response in the foll
 
 `42` is a count of removed messages.
 
-###The quite query
+###The quit query
 
-The quite message closes connection. This command has reduced form: `q;`.
+The quit message closes connection. This command has reduced form: `q;`.
 
 ###Error codes
 Any request to the MQP server can return an error message in following format:
